@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static site: Next.js exports to ./out (`pnpm build`), Cloudflare serves it as static assets. No server code.
+  "name": "danubeenergylimited",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}
