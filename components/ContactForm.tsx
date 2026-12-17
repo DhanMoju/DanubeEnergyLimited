@@ -11,6 +11,7 @@ const types = [
 ];
 const submitLabel: Record<string, string> = { proposal: "Send proposal request", documents: "Request documents", general: "Send enquiry" };
 
+const selectCls = "select-chevron";
 const field = "mt-1.5 block min-h-12 w-full rounded-md border border-line bg-white px-3.5 text-base text-ink placeholder:text-muted/60 focus:border-amber focus:outline-none focus:ring-2 focus:ring-amber/30";
 
 export function ContactForm() {
@@ -68,7 +69,7 @@ export function ContactForm() {
         <label className="text-sm font-medium">Email <span className="text-amber">*</span><input name="email" type="email" required autoComplete="email" className={field} /></label>
         <label className="text-sm font-medium">Phone<input name="phone" type="tel" autoComplete="tel" className={field} /></label>
         <label className="text-sm font-medium">Service <span className="text-amber">*</span>
-          <select name="service" required value={service} onChange={(e) => setService(e.target.value)} className={field}>
+          <select name="service" required value={service} onChange={(e) => setService(e.target.value)} className={`${field} ${selectCls}`}>
             <option value="" disabled>Select a service</option>
             {services.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
             <option value="full-epic">Full EPIC scope / multiple services</option>
@@ -76,7 +77,7 @@ export function ContactForm() {
           </select>
         </label>
         <label className="text-sm font-medium">Environment
-          <select name="environment" defaultValue="" className={field}>
+          <select name="environment" defaultValue="" className={`${field} ${selectCls}`}>
             <option value="">Select</option><option>Onshore</option><option>Swamp</option><option>Offshore</option><option>Not sure yet</option>
           </select>
         </label>
