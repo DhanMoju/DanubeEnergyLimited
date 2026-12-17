@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Leaf, Scale, ShieldCheck, Users } from "lucide-react";
 import { phases } from "@/lib/site";
+import { Photo } from "@/components/Photo";
 import { Button, CheckList, Container, CredentialsBand, CtaBand, Eyebrow, IconTile, NumberedSteps, PageHero, SectionHeader } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ const sustain = [
 export default function HsePage() {
   return (
     <>
-      <PageHero image="/images/field-crew.jpg" imageAlt="Field engineer in a hard hat and reflective coveralls on site"
+      <PageHero media="hse-hero"
         crumbs={[{ label: "Home", href: "/" }, { label: "HSE & Quality" }]} eyebrow="HSE & Quality"
         title="Safety built in, not added at the end"
         lede="Safety and security are built into every Danube Energy project from mobilisation to handover, under ISO-based quality and supply-chain security systems.">
@@ -30,6 +31,10 @@ export default function HsePage() {
           <SectionHeader light eyebrow="HSSE & risk management" title="A risk-based approach on every site"
             lede="Hazards are identified before work starts, controlled while it runs and reviewed when it closes." />
           <div className="mt-12"><NumberedSteps steps={phases} /></div>
+          <div className="mt-10 grid gap-5 md:grid-cols-[1.4fr_1fr]">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-lg"><Photo id="hse-toolbox" fill sizes="(min-width: 768px) 55vw, 100vw" /></div>
+            <div className="relative aspect-[16/9] overflow-hidden rounded-lg md:aspect-auto"><Photo id="hse-hero" fill sizes="(min-width: 768px) 40vw, 100vw" /></div>
+          </div>
           <p className="mt-6 text-sm text-sand/70">Quality, health, safety and security responsibilities are led by the QHSE Manager and carried by the HSE and QA/QC supervisors on every site.</p>
         </Container>
       </section>
@@ -60,7 +65,10 @@ export default function HsePage() {
 
       <section className="border-y border-line bg-linen py-20 sm:py-24">
         <Container>
-          <SectionHeader eyebrow="Sustainability, environment & local content" title="Long-term value for clients, communities and the environment" />
+          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
+            <SectionHeader eyebrow="Sustainability, environment & local content" title="Long-term value for clients, communities and the environment" />
+            <div className="relative aspect-[16/9] overflow-hidden rounded-lg"><Photo id="hse-environment" fill sizes="(min-width: 1024px) 45vw, 100vw" /></div>
+          </div>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2">
             {sustain.map((c) => (
               <li key={c.name} className="rounded-lg border border-line bg-white p-7">

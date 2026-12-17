@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Photo } from "@/components/Photo";
+import type { MediaId } from "@/lib/media";
 import { epic, equipment, projectCycle } from "@/lib/site";
 import { Button, Container, CtaBand, Eyebrow, HseBand, PageHero, SectionHeader } from "@/components/ui";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 export default function HowWeWork() {
   return (
     <>
-      <PageHero image="/images/pipeline-works.jpg" imageAlt="Technicians aligning a yellow pipeline section in a hydraulic clamp"
+      <PageHero media="how-hero"
         crumbs={[{ label: "Home", href: "/" }, { label: "How we work" }]} eyebrow="How we work"
         title="From design to handover"
         lede="Four EPIC stages, one quality and HSSE framework, and the equipment and people to deliver across onshore, swamp and offshore sites.">
@@ -23,10 +24,13 @@ export default function HowWeWork() {
           <SectionHeader light eyebrow="EPIC delivery methodology" title="Four stages, one accountable team" />
           <ol className="mt-12 grid overflow-hidden rounded-lg border border-cream/10 sm:grid-cols-2 lg:grid-cols-4">
             {epic.map((s) => (
-              <li key={s.letter} className="border-cream/10 p-7 max-lg:border-b sm:[&:nth-child(odd)]:border-r lg:border-r lg:last:border-r-0">
+              <li key={s.letter} className="border-cream/10 max-lg:border-b sm:[&:nth-child(odd)]:border-r lg:border-r lg:last:border-r-0">
+                <div className="relative aspect-[4/3] overflow-hidden"><Photo id={`epic-${s.name.toLowerCase()}` as MediaId} fill compact sizes="(min-width: 1024px) 25vw, 50vw" /></div>
+                <div className="p-7">
                 <span className="font-display text-6xl font-bold text-amber">{s.letter}</span>
                 <h3 className="mt-4 text-xl font-semibold text-cream">{s.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-sand/75">{s.text}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -48,8 +52,8 @@ export default function HowWeWork() {
               ))}
             </ol>
           </div>
-          <figure className="overflow-hidden rounded-lg border-4 border-forest shadow-lg">
-            <Image src="/images/field-crew.jpg" alt="Field engineer in a hard hat overlooking yellow pipework on site" width={1800} height={1200} className="aspect-[4/5] w-full object-cover" />
+          <figure className="relative aspect-[4/5] overflow-hidden rounded-lg border-4 border-forest shadow-lg">
+            <Photo id="how-cycle" fill />
           </figure>
         </Container>
       </section>
@@ -58,7 +62,15 @@ export default function HowWeWork() {
         <Container>
           <SectionHeader eyebrow="Technology, equipment & workshop" title="Equipped to mobilise fast"
             lede="Modern, fit-for-purpose equipment and workshop capability keep mobilisation fast and response time short across onshore, swamp and offshore sites." />
-          <div className="mt-12 overflow-hidden rounded-lg border border-line bg-white">
+          <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {([["eq-heavy", "Heavy lifting and earthworks"], ["eq-marine", "Swamp and marine access"], ["eq-subsea", "Subsea"], ["eq-workshop", "Workshop"]] as [MediaId, string][]).map(([id, label]) => (
+              <li key={id}>
+                <div className="relative aspect-square overflow-hidden rounded-lg"><Photo id={id} fill compact sizes="(min-width: 1024px) 25vw, 50vw" /></div>
+                <p className="mt-3 text-sm font-semibold">{label}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 overflow-hidden rounded-lg border border-line bg-white">
             <div className="hidden grid-cols-[1fr_1.4fr_1.2fr] gap-6 bg-forest px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-sand md:grid">
               <span>Capability area</span><span>Equipment and tools</span><span>Supports</span>
             </div>

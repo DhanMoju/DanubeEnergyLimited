@@ -5,6 +5,8 @@ import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { services } from "@/lib/site";
 import { CheckList, IconTile } from "./ui";
+import { Photo } from "./Photo";
+import { svcHero } from "@/lib/media";
 
 export function DisciplinesPanel() {
   const [i, setI] = useState(0);
@@ -33,7 +35,9 @@ export function DisciplinesPanel() {
         ))}
       </div>
       {services.map((s, j) => (
-      <div key={s.slug} role="tabpanel" id={`panel-${s.slug}`} aria-labelledby={`tab-${s.slug}`} hidden={i !== j} data-panel={j} className="p-6 sm:p-10">
+      <div key={s.slug} role="tabpanel" id={`panel-${s.slug}`} aria-labelledby={`tab-${s.slug}`} hidden={i !== j} data-panel={j}>
+        <div className="relative aspect-[21/9] overflow-hidden"><Photo id={svcHero(s.slug)} fill sizes="(min-width: 1024px) 60vw, 100vw" /></div>
+        <div className="p-6 sm:p-10">
         <div className="flex items-center gap-4">
           <IconTile icon={s.icon} />
           <h3 className="text-2xl font-semibold sm:text-3xl">{s.name}</h3>
@@ -48,6 +52,7 @@ export function DisciplinesPanel() {
           <Link href={`/contact/?type=proposal&service=${s.slug}`} className="inline-flex min-h-11 items-center rounded-md border border-ink/25 px-5 text-sm font-semibold hover:bg-ink/5">
             Request a Proposal
           </Link>
+        </div>
         </div>
       </div>
       ))}

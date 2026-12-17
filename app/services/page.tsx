@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <PageHero image="/images/pipeline-works.jpg" imageAlt="Technicians aligning a yellow pipeline section in a hydraulic clamp"
+      <PageHero media="services-hero"
         crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]} eyebrow="Services"
         title="Twelve disciplines, one accountable partner"
         lede="The right people, resources and technical approach, aligned to each project's scope, timeline, quality expectations and budget.">

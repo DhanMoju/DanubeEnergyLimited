@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Photo } from "@/components/Photo";
+import { svcHero, svcSite } from "@/lib/media";
 import { notFound } from "next/navigation";
 import { getService, phases, services } from "@/lib/site";
 import { Button, CheckList, Container, CtaBand, Eyebrow, HseBand, IconTile, NumberedSteps, OtherServices, PageHero } from "@/components/ui";
@@ -14,12 +15,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return s ? { title: s.name, description: `${s.name} from Danube Energy: ${s.lead}` } : {};
 }
 
-const detailImage: Record<string, string> = {
-  "/images/offshore-rig.jpg": "/images/field-crew.jpg",
-  "/images/field-crew.jpg": "/images/pipeline-works.jpg",
-  "/images/pipeline-works.jpg": "/images/field-crew.jpg",
-};
-
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const s = getService((await params).slug);
   if (!s) notFound();
@@ -27,7 +22,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <PageHero image={s.image} imageAlt={s.imageAlt}
+      <PageHero media={svcHero(s.slug)}
         crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services/" }, { label: s.name }]}
         eyebrow="Services" title={s.name} lede={s.lead}>
         <Button href={`/contact/?type=proposal&service=${s.slug}`} arrow>Request a Proposal</Button>
@@ -44,8 +39,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               {s.overview.map((p) => <p key={p}>{p}</p>)}
             </div>
           </div>
-          <figure className="overflow-hidden rounded-lg border-4 border-forest shadow-lg">
-            <Image src={detailImage[s.image]} alt="" width={1800} height={1200} className="aspect-[4/3] w-full object-cover" />
+          <figure className="relative aspect-[4/3] overflow-hidden rounded-lg border-4 border-forest shadow-lg">
+            <Photo id={svcSite(s.slug)} fill />
           </figure>
         </Container>
       </section>
@@ -57,10 +52,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <IconTile icon={s.icon} size="sm" />
             <h2 className="text-3xl font-semibold">What we provide</h2>
           </div>
-          <div className="mt-8 max-w-2xl rounded-lg border border-line bg-white p-7">
+          <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+          <div className="rounded-lg border border-line bg-white p-7">
             <h3 className="text-lg font-semibold">{s.listTitle}</h3>
             <div className="mt-5"><CheckList items={s.items} cols={s.items.length > 4 ? 2 : 1} /></div>
             {s.note && <p className="mt-6 border-t border-line pt-4 text-sm text-muted">{s.note}</p>}
+          </div>
+          <div className="relative min-h-64 overflow-hidden rounded-lg"><Photo id={svcHero(s.slug)} fill sizes="(min-width: 1024px) 40vw, 100vw" /></div>
           </div>
         </Container>
       </section>

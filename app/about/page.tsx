@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Building2, Globe2, Network } from "lucide-react";
 import { promise, values } from "@/lib/site";
+import { Photo } from "@/components/Photo";
 import { Container, CredentialsBand, CtaBand, Eyebrow, IconTile, PageHero, SectionHeader, SisterBand } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <>
-      <PageHero image="/images/offshore-rig.jpg" imageAlt="Offshore platform at sunset"
+      <PageHero media="about-hero"
         crumbs={[{ label: "Home", href: "/" }, { label: "About" }]} eyebrow="About us"
         title="A fully integrated EPIC company for Nigeria's energy sector"
         lede="Technology-driven, innovation-focused and value-oriented, delivering safe, secure, quality and timely solutions from Warri, Delta State." />
@@ -21,6 +22,7 @@ export default function About() {
           <div>
             <Eyebrow>Our purpose</Eyebrow>
             <h2 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl">End-to-end solutions, delivered with speed, precision and innovation</h2>
+            <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-lg"><Photo id="about-office" fill /></div>
           </div>
           <div className="space-y-4 text-[17px] leading-relaxed text-muted">
             <p>Danube Energy Limited is a fully integrated Engineering, Procurement, Installation and Commissioning (EPIC) company operating in Nigeria, West Africa, serving International Oil Companies, National Oil Companies and key stakeholders across the energy sector.</p>
@@ -96,13 +98,17 @@ export default function About() {
                 ))}
               </div>
             </div>
+            <div className="relative mt-8 aspect-[16/7] overflow-hidden rounded-lg"><Photo id="about-team" fill sizes="(min-width: 1024px) 55vw, 100vw" /></div>
             <p className="mt-6 text-[15px] text-muted">We work with original equipment manufacturers and global suppliers for cost-effective sourcing, reduced supply-chain risk and specification-compliant equipment on every project.</p>
           </div>
-          <div className="self-start rounded-lg bg-forest p-8 text-cream">
+          <div className="self-start overflow-hidden rounded-lg bg-forest text-cream">
+            <div className="relative aspect-[4/3]"><Photo id="about-oloma" fill sizes="(min-width: 1024px) 35vw, 100vw" /></div>
+            <div className="p-8">
             <Eyebrow>Referenced project · Client: NNPC</Eyebrow>
             <h3 className="mt-4 text-3xl font-semibold">Oloma Flow Station</h3>
             <p className="mt-3 text-sand/85">Inspection of export pumps and their drivers.</p>
             <p className="mt-6 border-t border-cream/15 pt-4 text-sm text-sand/70">Discipline: Mechanical Engineering</p>
+            </div>
           </div>
         </Container>
       </section>

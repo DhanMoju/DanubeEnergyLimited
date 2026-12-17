@@ -4,6 +4,7 @@ import { ChevronRight, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { site } from "@/lib/site";
 import { Container, Eyebrow, SisterBand } from "@/components/ui";
 import { ContactForm } from "@/components/ContactForm";
+import { Photo } from "@/components/Photo";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -36,6 +37,7 @@ export default function Contact() {
           <div className="mt-12 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-start">
             <ContactForm />
             <aside className="space-y-5">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg"><Photo id="contact-office" fill sizes="(min-width: 1024px) 33vw, 100vw" /></div>
               <div className="rounded-lg bg-forest p-7 text-cream">
                 <h2 className="text-xl font-semibold">Head office</h2>
                 <div className="mt-5 space-y-4 text-sm">

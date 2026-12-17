@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import { HeroPhoto, Photo } from "./Photo";
+import { svcHero, type MediaId } from "@/lib/media";
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, ShieldCheck, type LucideIcon } from "lucide-react";
 import { site, services, hseCommitments, credentials, type Service } from "@/lib/site";
 
@@ -50,14 +52,14 @@ export function IconTile({ icon: Icon, size = "md" }: { icon: LucideIcon; size?:
   );
 }
 
-export function PageHero({ image, imageAlt, crumbs, eyebrow, title, lede, children }: {
-  image: string; imageAlt: string; crumbs: { label: string; href?: string }[]; eyebrow?: string; title: string; lede: string; children?: React.ReactNode;
+export function PageHero({ media, crumbs, eyebrow, title, lede, children }: {
+  media: MediaId; crumbs: { label: string; href?: string }[]; eyebrow?: string; title: string; lede: string; children?: React.ReactNode;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-forest">
-      <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="-z-20 object-cover" />
-      <div className="absolute inset-0 -z-10 bg-forest/80" aria-hidden />
-      <Container className="py-14 sm:py-20">
+      <HeroPhoto id={media} />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest/90 via-forest/75 to-forest/45" aria-hidden />
+      <Container className="py-16 sm:py-28">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-sand/70">
             {crumbs.map((c, i) => (
@@ -93,9 +95,15 @@ export function CheckList({ items, cols = 1 }: { items: readonly string[]; cols?
 
 export function ServiceCard({ s }: { s: Service }) {
   return (
-    <article className="group relative flex h-full flex-col rounded-lg border border-line bg-white p-6 transition-shadow hover:shadow-md">
-      <IconTile icon={s.icon} />
-      <h3 className="mt-5 text-xl font-semibold">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white transition-shadow hover:shadow-md">
+      <div className="relative">
+        <div className="relative aspect-[16/10] overflow-hidden">
+          <Photo id={svcHero(s.slug)} fill compact sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="transition-transform duration-500 group-hover:scale-105" />
+        </div>
+        <span className="absolute bottom-0 left-6 z-10 translate-y-1/2 rounded-md ring-4 ring-white"><IconTile icon={s.icon} /></span>
+      </div>
+      <div className="flex flex-1 flex-col p-6 pt-8">
+      <h3 className="text-xl font-semibold">
         <Link href={`/services/${s.slug}/`} className="after:absolute after:inset-0">{s.name}</Link>
       </h3>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.summary}</p>
@@ -107,6 +115,7 @@ export function ServiceCard({ s }: { s: Service }) {
       <span className="mt-auto flex items-center gap-1.5 pt-6 text-sm font-semibold text-amber group-hover:gap-2.5 transition-all">
         View service <ArrowRight className="size-4" aria-hidden />
       </span>
+      </div>
     </article>
   );
 }
