@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { ChevronRight, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { site } from "@/lib/site";
 import { Container, Eyebrow, SisterBand } from "@/components/ui";
@@ -35,9 +34,7 @@ export default function Contact() {
           </div>
 
           <div className="mt-12 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-start">
-            <Suspense fallback={<div className="h-[640px] rounded-lg border border-line bg-white" />}>
-              <ContactForm />
-            </Suspense>
+            <ContactForm />
             <aside className="space-y-5">
               <div className="rounded-lg bg-forest p-7 text-cream">
                 <h2 className="text-xl font-semibold">Head office</h2>

@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { services, site } from "@/lib/site";
@@ -15,15 +14,15 @@ const submitLabel: Record<string, string> = { proposal: "Send proposal request",
 const field = "mt-1.5 block min-h-12 w-full rounded-md border border-line bg-white px-3.5 text-base text-ink placeholder:text-muted/60 focus:border-amber focus:outline-none focus:ring-2 focus:ring-amber/30";
 
 export function ContactForm() {
-  const params = useSearchParams();
   const [type, setType] = useState("proposal");
   const [service, setService] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "offline" | "invalid">("idle");
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
     const t = params.get("type"); if (t && types.some((x) => x.v === t)) setType(t);
     const s = params.get("service"); if (s && services.some((x) => x.slug === s)) setService(s);
-  }, [params]);
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
