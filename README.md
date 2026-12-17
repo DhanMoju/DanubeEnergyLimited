@@ -1,10 +1,19 @@
 # Danube Energy Limited — website
 
-Static marketing site for Danube Energy Limited (EPIC services, Warri, Nigeria).
+Multi-page static site for Danube Energy Limited (EPIC services, Warri, Nigeria). Sister site: danubeservices.com.
 
-- `index.html`: the whole site (HTML, CSS, JS)
-- `assets/img/`: photos and logo (taken from the 2026 corporate profile; swap for final brand files)
+## Pages
+- `index.html` — home (hero, 12 disciplines panel, EPIC, HSE, values, credentials, CTA)
+- `services/index.html` + one page per service in `services/`
+- `how-we-work.html`, `hse-quality.html`, `about.html`, `contact.html`
 
-No build step. Deploy as-is to Cloudflare Pages, Vercel or any static host.
+## Editing
+All content lives in `build.py`. Edit it, then run `python3 build.py` to regenerate the HTML. Shared styles and scripts: `assets/site.css`, `assets/site.js`.
 
-To make the enquiry form work, set `FORM_ENDPOINT` in `index.html` to a form-service URL (e.g. Formspree).
+## Deploy
+No build step needed on the host: deploy the folder as-is (Cloudflare Pages, Vercel, any static host).
+
+## Before launch
+- Replace logo/photos in `assets/img/` with final brand files (currently extracted from the 2026 company profile).
+- Set `FORM_ENDPOINT` in `assets/site.js` to a form-service URL so enquiries are delivered.
+- Point the "Danube Services" links in `build.py` (`SISTER`) if that domain changes.
