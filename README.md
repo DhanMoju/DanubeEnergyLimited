@@ -1,19 +1,23 @@
 # Danube Energy Limited — website
 
-Multi-page static site for Danube Energy Limited (EPIC services, Warri, Nigeria). Sister site: danubeservices.com.
+Next.js (App Router) + Tailwind CSS site for Danube Energy Limited, the EPIC arm of the Danube group. Built to match the design system of the sister site, danubeservices.com.
 
-## Pages
-- `index.html` — home (hero, 12 disciplines panel, EPIC, HSE, values, credentials, CTA)
-- `services/index.html` + one page per service in `services/`
-- `how-we-work.html`, `hse-quality.html`, `about.html`, `contact.html`
+## Develop
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm build      # static export to ./out
+```
 
-## Editing
-All content lives in `build.py`. Edit it, then run `python3 build.py` to regenerate the HTML. Shared styles and scripts: `assets/site.css`, `assets/site.js`.
+## Structure
+- `lib/site.ts` — all content: contact details, the 12 services, EPIC stages, HSSE phases, values, equipment, credentials
+- `components/` — Header, Footer, Logo, shared UI (cards, bands, hero), 12-disciplines panel, contact form
+- `app/` — pages: home, services, services/[slug] (12), how-we-work, hse-quality, about, contact
+- `public/brand/` — logo marks; `public/images/` — photography
 
-## Deploy
-No build step needed on the host: deploy the folder as-is (Cloudflare Pages, Vercel, any static host).
+## Deploy (Cloudflare Pages)
+Build command `pnpm build`, output directory `out`. The site is a fully static export.
 
 ## Before launch
-- Replace logo/photos in `assets/img/` with final brand files (currently extracted from the 2026 company profile).
-- Set `FORM_ENDPOINT` in `assets/site.js` to a form-service URL so enquiries are delivered.
-- Point the "Danube Services" links in `build.py` (`SISTER`) if that domain changes.
+- Set `NEXT_PUBLIC_FORM_ENDPOINT` (e.g. a Formspree URL) in the host's environment variables so the contact form delivers enquiries.
+- Swap in more project photography in `public/images/` when available.
