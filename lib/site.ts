@@ -15,8 +15,11 @@ export const site = {
   maps: "https://www.google.com/maps/search/?api=1&query=Plot%204%20Refinery%20Road%2C%20Ekpan%2C%20Warri%2C%20Delta%20State%2C%20Nigeria",
   rc: "9959321",
   sister: { name: "Danube Services", href: "https://www.danubeservices.com" },
-  // Set NEXT_PUBLIC_FORM_ENDPOINT (e.g. a Formspree URL) to deliver enquiries.
-  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
+  // Enquiries are delivered by Web3Forms. The access key is public by design (it only allows sending to the inbox set up in Web3Forms).
+  form: {
+    endpoint: "https://api.web3forms.com/submit",
+    accessKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "f0b67d8a-fea9-414f-b85d-cbcdf9bda727",
+  },
 };
 
 export type GroupKey = "build" | "marine" | "ops" | "supply";

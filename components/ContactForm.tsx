@@ -17,7 +17,7 @@ const field = "mt-1.5 block min-h-12 w-full rounded-md border border-line bg-whi
 export function ContactForm() {
   const [type, setType] = useState("proposal");
   const [service, setService] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "offline" | "invalid">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "invalid">("idle");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -29,11 +29,17 @@ export function ContactForm() {
     e.preventDefault();
     const form = e.currentTarget;
     if (!form.checkValidity()) { setStatus("invalid"); form.reportValidity(); return; }
-    if (!site.formEndpoint) { setStatus("offline"); return; }
     setStatus("sending");
     try {
-      const res = await fetch(site.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
-      if (!res.ok) throw new Error();
+      const data = new FormData(form);
+      const label = types.find((t) => t.v === data.get("type"))?.label ?? "Enquiry";
+      const svc = services.find((x) => x.slug === data.get("service"))?.name ?? String(data.get("service") ?? "");
+      data.set("subject", `${label}: ${svc} (Danube Energy website)`);
+      data.set("service", svc);
+      data.set("type", label);
+      const res = await fetch(site.form.endpoint, { method: "POST", headers: { Accept: "application/json" }, body: data });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) throw new Error();
       setStatus("sent"); form.reset(); setService("");
     } catch { setStatus("error"); }
   }
@@ -49,7 +55,10 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-lg border border-line bg-white p-6 sm:p-8">
+    <form onSubmit={onSubmit} noValidate action={site.form.endpoint} method="POST" className="rounded-lg border border-line bg-white p-6 sm:p-8">
+      <input type="hidden" name="access_key" value={site.form.accessKey} />
+      <input type="hidden" name="from_name" value="Danube Energy website" />
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />
       <fieldset>
         <legend className="text-sm font-semibold">What do you need?</legend>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -98,8 +107,7 @@ export function ContactForm() {
         </button>
         <p role="status" className="text-sm">
           {status === "invalid" && <span className="text-red-700">Please fill in the required fields marked *.</span>}
-          {status === "offline" && <span className="text-muted">Online enquiries aren&apos;t connected yet. Please email <a className="underline" href={`mailto:${site.email}`}>{site.email}</a> or call <a className="underline" href={site.phoneHref}>{site.phone}</a>.</span>}
-          {status === "error" && <span className="text-red-700">Something went wrong. Please email <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</span>}
+          {status === "error" && <span className="text-red-700">Something went wrong sending your request. Please try again, or email <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</span>}
         </p>
       </div>
     </form>

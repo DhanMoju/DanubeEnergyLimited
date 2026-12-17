@@ -19,5 +19,5 @@ pnpm build      # static export to ./out
 Build command `pnpm build`, output directory `out`. The site is a fully static export.
 
 ## Before launch
-- Set `NEXT_PUBLIC_FORM_ENDPOINT` (e.g. a Formspree URL) in the host's environment variables so the contact form delivers enquiries.
+- Enquiries are delivered by Web3Forms (access key in `lib/site.ts`; override with `NEXT_PUBLIC_WEB3FORMS_KEY`). The receiving inbox is set in the Web3Forms dashboard.
 - Swap in more project photography in `public/images/` when available.
