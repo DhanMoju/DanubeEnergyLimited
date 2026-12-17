@@ -54,10 +54,10 @@ export function ContactForm() {
         <legend className="text-sm font-semibold">What do you need?</legend>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           {types.map((t) => (
-            <label key={t.v} className={`flex cursor-pointer flex-col rounded-md border px-4 py-3 transition-colors ${type === t.v ? "border-forest bg-forest text-cream" : "border-line hover:border-ink/40"}`}>
+            <label key={t.v} className="group flex cursor-pointer flex-col rounded-md border border-line px-4 py-3 transition-colors hover:border-ink/40 has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:text-cream has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-amber">
               <input type="radio" name="type" value={t.v} checked={type === t.v} onChange={() => setType(t.v)} className="sr-only" />
               <span className="text-sm font-semibold">{t.label}</span>
-              <span className={`text-xs ${type === t.v ? "text-sand/75" : "text-muted"}`}>{t.hint}</span>
+              <span className="text-xs text-muted group-has-[:checked]:text-sand/75">{t.hint}</span>
             </label>
           ))}
         </div>

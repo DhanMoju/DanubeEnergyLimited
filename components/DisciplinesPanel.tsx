@@ -9,7 +9,6 @@ import { CheckList, IconTile } from "./ui";
 export function DisciplinesPanel() {
   const [i, setI] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const s = services[i];
 
   const onKey = (e: React.KeyboardEvent) => {
     let n = i;
@@ -24,7 +23,7 @@ export function DisciplinesPanel() {
       <div role="tablist" aria-label="Engineering disciplines" aria-orientation="vertical" onKeyDown={onKey}
         className="flex overflow-x-auto border-b border-line lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-r">
         {services.map((sv, j) => (
-          <button key={sv.slug} ref={(el) => { tabs.current[j] = el; }} role="tab" id={`tab-${sv.slug}`} aria-controls="discipline-panel"
+          <button key={sv.slug} ref={(el) => { tabs.current[j] = el; }} role="tab" id={`tab-${sv.slug}`} aria-controls={`panel-${sv.slug}`} data-tab={j}
             aria-selected={i === j} tabIndex={i === j ? 0 : -1} onClick={() => setI(j)}
             className={`flex min-h-12 shrink-0 items-center gap-3 border-line px-5 py-3 text-left text-sm transition-colors max-lg:border-r lg:border-b lg:last:border-b-0 ${
               i === j ? "bg-forest text-cream" : "text-ink hover:bg-linen"}`}>
@@ -33,7 +32,8 @@ export function DisciplinesPanel() {
           </button>
         ))}
       </div>
-      <div role="tabpanel" id="discipline-panel" aria-labelledby={`tab-${s.slug}`} className="p-6 sm:p-10">
+      {services.map((s, j) => (
+      <div key={s.slug} role="tabpanel" id={`panel-${s.slug}`} aria-labelledby={`tab-${s.slug}`} hidden={i !== j} data-panel={j} className="p-6 sm:p-10">
         <div className="flex items-center gap-4">
           <IconTile icon={s.icon} />
           <h3 className="text-2xl font-semibold sm:text-3xl">{s.name}</h3>
@@ -50,6 +50,7 @@ export function DisciplinesPanel() {
           </Link>
         </div>
       </div>
+      ))}
     </div>
   );
 }

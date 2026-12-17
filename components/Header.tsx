@@ -43,8 +43,7 @@ export function Header() {
               className={`flex items-center gap-1 ${link} ${active("/services") ? "text-cream" : ""}`}>
               Services <ChevronDown className={`size-4 transition-transform ${svcOpen ? "rotate-180" : ""}`} aria-hidden />
             </button>
-            {svcOpen && (
-              <div id="svc-menu" className="absolute left-1/2 top-full mt-5 w-[760px] -translate-x-1/3 rounded-lg border border-line bg-white p-6 text-ink shadow-xl">
+            <div id="svc-menu" hidden={!svcOpen} className="absolute left-1/2 top-full mt-5 w-[760px] -translate-x-1/3 rounded-lg border border-line bg-white p-6 text-ink shadow-xl">
                 <div className="grid grid-cols-2 gap-x-8 gap-y-6">
                   {groups.map((g) => (
                     <div key={g.key}>
@@ -65,7 +64,6 @@ export function Header() {
                   View all twelve disciplines <ArrowUpRight className="size-4" aria-hidden />
                 </Link>
               </div>
-            )}
           </div>
           {nav.map((n) => (
             <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined} className={`${link} ${active(n.href) ? "text-cream" : ""}`}>{n.label}</Link>
@@ -84,8 +82,7 @@ export function Header() {
         </button>
       </div>
 
-      {open && (
-        <div id="mobile-menu" className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-cream/10 bg-forest px-5 pb-8 lg:hidden">
+      <div id="mobile-menu" hidden={!open} className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-cream/10 bg-forest px-5 pb-8 lg:hidden">
           <details className="border-b border-cream/10" open={active("/services")}>
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-cream">Services <ChevronDown className="size-4" aria-hidden /></summary>
             <ul className="pb-3">
@@ -104,7 +101,6 @@ export function Header() {
             <a href={site.phoneHref} className="flex min-h-12 items-center justify-center gap-2 rounded-md border border-sand/40 text-cream"><Phone className="size-4" aria-hidden />Call {site.phone}</a>
           </div>
         </div>
-      )}
     </header>
   );
 }
