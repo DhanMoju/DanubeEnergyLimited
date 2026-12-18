@@ -35,3 +35,16 @@ Stock photos in `public/images/stock/` are from [Pexels](https://www.pexels.com/
 | svc-rental-hero | https://www.pexels.com/photo/29502217/ |
 | svc-rental-site | https://www.pexels.com/photo/5125783/ |
 | svc-well-intervention-site | https://www.pexels.com/photo/37510660/ |
+
+## Temporary stand-ins (replace with Danube's own photos before launch)
+
+| Slot | Pexels photo |
+|---|---|
+| home-intro-team | https://www.pexels.com/photo/32467382/ |
+| about-team | https://www.pexels.com/photo/30688593/ |
+| about-office | https://www.pexels.com/photo/16370914/ |
+| contact-office | https://www.pexels.com/photo/19893586/ |
+| svc-consultancy-hero | https://www.pexels.com/photo/37198884/ |
+| eq-subsea | https://www.pexels.com/photo/8849673/ |
+| about-oloma | reuses svc-mechanical-engineering-hero |
+| svc-consultancy-site | reuses hse-toolbox |

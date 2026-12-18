@@ -11,7 +11,7 @@ const m = (brief: string, alt = brief, src?: string): Media => ({ src, alt, brie
 export const media = {
   // Home
   "home-hero": m("Offshore platform at sunset", "Offshore platform silhouetted against a red and orange sunset", "/images/offshore-rig.jpg"),
-  "home-intro-team": m("Danube Energy crew on site in PPE, wide shot"),
+  "home-intro-team": m("Danube Energy crew on site in PPE, wide shot", "Construction crew in hard hats and hi-vis vests on site", "/images/stock/home-intro-team.jpg"), // TEMP stand-in: replace with Danube's own photo
   "home-intro-detail": m("Field engineer overlooking pipework", "Field engineer in a hard hat and reflective coveralls overlooking yellow pipework", "/images/field-crew.jpg"),
   "env-onshore": m("Onshore facility or flow station, wide daylight shot", "Engineers in PPE at an onshore gas processing plant", "/images/stock/env-onshore.jpg"),
   "env-swamp": m("Swamp or creek operation in the Niger Delta, boat or swamp buggy", "Boat on a creek lined with mangroves", "/images/stock/env-swamp.jpg"),
@@ -26,7 +26,7 @@ export const media = {
   "how-cycle": m("Project team planning on site", "Field engineer in a hard hat overlooking yellow pipework on site", "/images/field-crew.jpg"),
   "eq-heavy": m("Crane or excavator working on site", "Excavator working in a quarry", "/images/stock/eq-heavy.jpg"),
   "eq-marine": m("Swamp buggy, work boat or lifeboat", "Offshore supply vessel at sea", "/images/stock/eq-marine.jpg"),
-  "eq-subsea": m("Diving or subsea equipment on deck"),
+  "eq-subsea": m("Diving or subsea equipment on deck", "Diver preparing equipment on a boat deck", "/images/stock/eq-subsea.jpg"), // TEMP stand-in: replace with Danube's own photo
   "eq-workshop": m("Danube Energy workshop with tools and equipment", "Workshop with welding gear, tools and gas cylinders", "/images/stock/eq-workshop.jpg"),
 
   // HSE & Quality
@@ -36,13 +36,13 @@ export const media = {
 
   // About
   "about-hero": m("Offshore platform", "Offshore platform at sunset", "/images/offshore-rig.jpg"),
-  "about-office": m("Danube Energy head office, Refinery Road, Ekpan, Warri"),
-  "about-team": m("Management or project team group photo"),
-  "about-oloma": m("Export pumps at Oloma Flow Station (NNPC)"),
+  "about-office": m("Danube Energy head office, Refinery Road, Ekpan, Warri", "Modern office building with glass windows", "/images/stock/about-office.jpg"), // TEMP stand-in: replace with Danube's own photo
+  "about-team": m("Management or project team group photo", "Professionals in conversation in a modern office", "/images/stock/about-team.jpg"), // TEMP stand-in: replace with Danube's own photo
+  "about-oloma": m("Export pumps at Oloma Flow Station (NNPC)", "Industrial pumps and pipework at a plant", "/images/stock/svc-mechanical-engineering-hero.jpg"), // TEMP stand-in: replace with Danube's own photo
 
   // Services index + contact
   "services-hero": m("Pipeline section in a hydraulic clamp", "Technicians aligning a yellow pipeline section in a hydraulic clamp", "/images/pipeline-works.jpg"),
-  "contact-office": m("Head office entrance or reception, Warri"),
+  "contact-office": m("Head office entrance or reception, Warri", "Modern office reception area", "/images/stock/contact-office.jpg"), // TEMP stand-in: replace with Danube's own photo
 
   // Each service: a hero (also used on cards and the home panel) and an on-site photo
   "svc-logistics-hero": m("Supply vessel or crew boat on a Delta waterway", "Offshore supply vessel alongside a platform", "/images/stock/svc-logistics-hero.jpg"),
@@ -67,8 +67,8 @@ export const media = {
   "svc-rental-site": m("Swamp buggy or generator set in the yard", "Backhoe loader moving gravel", "/images/stock/svc-rental-site.jpg"),
   "svc-procurement-hero": m("Line pipe or OCTG stacked in a yard", "Steel pipe stacked in a yard beside a gantry crane", "/images/stock/svc-procurement-hero.jpg"),
   "svc-procurement-site": m("Valves and fittings being inspected on delivery", "Industrial valves and pipework", "/images/stock/svc-procurement-site.jpg"),
-  "svc-consultancy-hero": m("Technical crew briefing on site"),
-  "svc-consultancy-site": m("Security personnel at a facility gate"),
+  "svc-consultancy-hero": m("Technical crew briefing on site", "Engineers in hard hats reviewing plans together", "/images/stock/svc-consultancy-hero.jpg"), // TEMP stand-in: replace with Danube's own photo
+  "svc-consultancy-site": m("Security personnel at a facility gate", "Crew in hard hats gathered for a site briefing", "/images/stock/hse-toolbox.jpg"), // TEMP stand-in: replace with Danube's own photo
 } satisfies Record<string, Media>;
 
 export type MediaId = keyof typeof media;
