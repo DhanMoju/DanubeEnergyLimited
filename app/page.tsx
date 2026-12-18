@@ -44,11 +44,10 @@ export default function Home() {
       {/* Intro with photo collage */}
       <section className="bg-cream py-20 sm:py-24">
         <Container className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div className="relative">
-            <div className="relative aspect-[4/5] w-[78%] overflow-hidden rounded-lg"><Photo id="home-intro-team" fill sizes="(min-width: 1024px) 40vw, 80vw" /></div>
-            <div className="absolute -bottom-8 right-0 aspect-square w-[52%] overflow-hidden rounded-lg border-8 border-cream shadow-xl"><Photo id="home-intro-detail" fill compact sizes="(min-width: 1024px) 25vw, 50vw" /></div>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-lg sm:aspect-[4/3] lg:aspect-[4/5]">
+            <Photo id="home-intro-detail" fill sizes="(min-width: 1024px) 50vw, 100vw" />
           </div>
-          <div className="pt-8 lg:pt-0">
+          <div>
             <Eyebrow>Who we are</Eyebrow>
             <h2 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl">End-to-end EPIC solutions, delivered with speed, precision and innovation</h2>
             <p className="mt-5 text-lg leading-relaxed text-muted">Danube Energy Limited is a fully integrated Engineering, Procurement, Installation and Commissioning company serving International Oil Companies, National Oil Companies and key stakeholders across Nigeria&apos;s energy sector.</p>
