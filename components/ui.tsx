@@ -23,7 +23,7 @@ export function SectionHeader({ eyebrow, title, lede, light = false, action }: {
         <h2 className={`mt-3 text-3xl font-semibold leading-tight sm:text-4xl ${light ? "text-cream" : "text-ink"}`}>{title}</h2>
         {lede && <p className={`mt-4 text-lg leading-relaxed ${light ? "text-sand/80" : "text-muted"}`}>{lede}</p>}
       </div>
-      {action && <div className="shrink-0 self-start md:self-auto">{action}</div>}
+      {action && <div className="shrink-0 max-md:w-full md:self-auto">{action}</div>}
     </div>
   );
 }
@@ -38,7 +38,7 @@ const variants: Record<Variant, string> = {
 export function Button({ href, variant = "primary", arrow = false, external = false, children }: {
   href: string; variant?: Variant; arrow?: boolean; external?: boolean; children: React.ReactNode;
 }) {
-  const cls = `inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-semibold transition-colors ${variants[variant]}`;
+  const cls = `inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 text-sm font-semibold transition-colors max-sm:w-full sm:min-h-11 ${variants[variant]}`;
   const inner = <>{children}{arrow && <ArrowRight className="size-4" aria-hidden />}{external && <ArrowUpRight className="size-4" aria-hidden />}</>;
   if (external || href.startsWith("tel:") || href.startsWith("mailto:")) return <a href={href} className={cls}>{inner}</a>;
   return <Link href={href} className={cls}>{inner}</Link>;
@@ -138,9 +138,9 @@ export function HseBand() {
       <Container className="grid gap-8 py-12 lg:grid-cols-[1fr_2fr] lg:items-center">
         <div className="flex items-start gap-4">
           <ShieldCheck className="mt-1 size-7 shrink-0" aria-hidden />
-          <div>
+          <div className="flex-1">
             <h2 className="text-2xl font-semibold">Our HSE commitment</h2>
-            <Link href="/hse-quality/" className="mt-1 inline-flex items-center gap-1.5 text-sm text-cream/90 hover:text-white">
+            <Link href="/hse-quality/" className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-cream px-5 text-sm font-semibold text-forest transition-colors hover:bg-white max-sm:w-full sm:min-h-11">
               How we manage HSE &amp; quality <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
