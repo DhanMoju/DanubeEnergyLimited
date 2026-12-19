@@ -13,8 +13,8 @@ export function Photo({ id, className = "", fill = false, priority = false, size
   const p = media[id];
   if (p.src) {
     return fill
-      ? <Image src={p.src} alt={p.alt} fill priority={priority} sizes={sizes} className={`object-cover ${className}`} />
-      : <Image src={p.src} alt={p.alt} width={1800} height={1200} priority={priority} sizes={sizes} className={`object-cover ${className}`} />;
+      ? <Image src={p.src} alt={p.alt} fill priority={priority} sizes={sizes} className={`bg-forest-soft object-cover ${className}`} />
+      : <Image src={p.src} alt={p.alt} width={1800} height={1200} priority={priority} sizes={sizes} className={`bg-forest-soft object-cover ${className}`} />;
   }
   return (
     <div role="img" aria-label={`Photo to come: ${p.brief}`}

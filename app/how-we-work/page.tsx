@@ -25,9 +25,9 @@ export default function HowWeWork() {
           <ol className="mt-12 grid overflow-hidden rounded-lg border border-cream/10 sm:grid-cols-2 lg:grid-cols-4">
             {epic.map((s) => (
               <li key={s.letter} className="border-cream/10 max-lg:border-b sm:[&:nth-child(odd)]:border-r lg:border-r lg:last:border-r-0">
-                <div className="relative aspect-[4/3] overflow-hidden"><Photo id={`epic-${s.name.toLowerCase()}` as MediaId} fill compact sizes="(min-width: 1024px) 25vw, 50vw" /></div>
-                <div className="p-7">
-                <span className="font-display text-6xl font-bold text-amber">{s.letter}</span>
+                <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[4/3]"><Photo id={`epic-${s.name.toLowerCase()}` as MediaId} fill compact sizes="(min-width: 1024px) 25vw, 50vw" /></div>
+                <div className="p-6 sm:p-7">
+                <span className="font-display text-5xl font-bold text-amber sm:text-6xl">{s.letter}</span>
                 <h3 className="mt-4 text-xl font-semibold text-cream">{s.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-sand/75">{s.text}</p>
                 </div>
@@ -65,7 +65,7 @@ export default function HowWeWork() {
           <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {([["eq-heavy", "Heavy lifting and earthworks"], ["eq-marine", "Swamp and marine access"], ["eq-subsea", "Subsea"], ["eq-workshop", "Workshop"]] as [MediaId, string][]).map(([id, label]) => (
               <li key={id}>
-                <div className="relative aspect-square overflow-hidden rounded-lg"><Photo id={id} fill compact sizes="(min-width: 1024px) 25vw, 50vw" /></div>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-lg sm:aspect-square"><Photo id={id} fill compact sizes="(min-width: 1024px) 25vw, 50vw" /></div>
                 <p className="mt-3 text-sm font-semibold">{label}</p>
               </li>
             ))}
